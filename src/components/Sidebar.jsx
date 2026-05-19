@@ -132,16 +132,18 @@ export default function Sidebar({ queryType, setQueryType, onClearChat }) {
                             type="file"
                             multiple
                             accept=".pdf,.txt,.csv,.xlsx,.xls,.docx,.html,.htm,.json,.md"
-                            onChange={(e) => handleUpload(Array.from(e.target.files))}
+                            // onChange={(e) => handleUpload(Array.from(e.target.files))}
                             className="hidden"
                             id="file-upload"
                         />
                         <label htmlFor="file-upload" className="cursor-pointer">
                             <Upload size={20} className="mx-auto text-slate-500 mb-1.5" />
                             <p className="text-xs text-slate-400 whitespace-nowrap">
+                                {/* {uploading ? 'Uploading...' : 'Currently does not support file uploading'} */}
                                 {uploading ? 'Uploading...' : 'Drop files or click to upload'}
                             </p>
                             <p className="text-[10px] text-slate-600 mt-1 whitespace-nowrap">PDF, TXT, CSV, DOCX, XLSX, HTML, MD, JSON</p>
+                            {/* <p className="text-[10px] text-slate-600 mt-1 whitespace-nowrap">Does not Support file upload</p> */}
                         </label>
                     </div>
 
