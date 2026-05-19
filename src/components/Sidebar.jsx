@@ -132,7 +132,7 @@ export default function Sidebar({ queryType, setQueryType, onClearChat }) {
                             type="file"
                             multiple
                             accept=".pdf,.txt,.csv,.xlsx,.xls,.docx,.html,.htm,.json,.md"
-                            // onChange={(e) => handleUpload(Array.from(e.target.files))}
+                            onChange={(e) => handleUpload(Array.from(e.target.files))}
                             // onChange={(e) => handleUpload(Array.from(e.target.files))}
                             className="hidden"
                             id="file-upload"
