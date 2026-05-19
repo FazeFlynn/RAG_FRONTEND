@@ -23,6 +23,7 @@ export default function Sidebar({ queryType, setQueryType, onClearChat }) {
     const refresh = useCallback(async () => {
         try {
             const [docs, h] = await Promise.all([listDocuments(), fetchHealth()]);
+            console.log("DOCS RESPONSE:", docs);
             setDocuments(docs.documents || []);
             setHealth(h);
         } catch { /* ignore */ }
