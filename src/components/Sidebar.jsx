@@ -87,9 +87,9 @@ export default function Sidebar({ queryType, setQueryType, onClearChat }) {
                 {/* Health */}
                 {health && (
                     <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-secondary/40 text-xs whitespace-nowrap">
-                        <span className={`w-2 h-2 rounded-full shrink-0 ${health.ollama_connected ? 'bg-green-500' : 'bg-red-500'}`} />
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${health.llm_connected ? 'bg-green-500' : 'bg-red-500'}`} />
                         <span className="text-slate-400">
-                            {health.ollama_connected ? 'Connected' : 'Ollama offline'}
+                            {health.llm_connected ? 'Connected' : 'LLM offline'}
                             {health.documents_indexed > 0 && ` · ${health.documents_indexed} chunks`}
                         </span>
                     </div>
@@ -142,7 +142,7 @@ export default function Sidebar({ queryType, setQueryType, onClearChat }) {
                             <Upload size={20} className="mx-auto text-slate-500 mb-1.5" />
                             <p className="text-xs text-slate-400 whitespace-nowrap">
                                 {/* {uploading ? 'Uploading...' : 'Currently does not support file uploading'} */}
-                                {uploading ? 'Uploading...' : 'Drop files or click to upload (Max: 50 KB)'}
+                                {uploading ? 'Uploading...' : 'Drop files or click to upload (Max: 50 MB)'}
                             </p>
                             <p className="text-[10px] text-slate-600 mt-1 whitespace-nowrap">PDF, TXT, CSV, DOCX, XLSX, HTML, MD, JSON</p>
                             {/* <p className="text-[10px] text-slate-600 mt-1 whitespace-nowrap">Does not Support file upload</p> */}
