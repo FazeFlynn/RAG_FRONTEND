@@ -3,7 +3,7 @@
 const BASE = import.meta.env.VITE_API_URL || '/api';
 
 export async function fetchHealth() {
-    const res = await fetch(`${BASE}/health`);
+    const res = await fetch(`${BASE}/health`, { cache: 'no-store' });
     return res.json();
 }
 
@@ -19,7 +19,7 @@ export async function uploadDocument(file) {
 }
 
 export async function listDocuments() {
-    const res = await fetch(`${BASE}/documents/`);
+    const res = await fetch(`${BASE}/documents/`, { cache: 'no-store' });
     return res.json();
 }
 

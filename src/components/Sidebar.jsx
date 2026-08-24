@@ -19,14 +19,23 @@ export default function Sidebar({ queryType, setQueryType, onClearChat }) {
     const [uploadMsg, setUploadMsg] = useState(null);
     const [health, setHealth] = useState(null);
     const [dragOver, setDragOver] = useState(false);
+    const [docsError, setDocsError] = useState(null);
 
     const refresh = useCallback(async () => {
-        try {
-            const [docs, h] = await Promise.all([listDocuments(), fetchHealth()]);
-            console.log("DOCS RESPONSE:", docs);
-            setDocuments(docs.documents || []);
-            setHealth(h);
-        } catch { /* ignore */ }
+        const [docsResult, healthResult] = await Promise.allSettled([listDocuments(), fetchHealth()]);
+
+        if (docsResult.status === 'fulfilled') {
+            setDocuments(docsResult.value.documents || []);
+            setDocsError(null);
+        } else {
+            console.error('Failed to load documents:', docsResult.reason);
+            setDocsError('Could not load documents — check your connection');
+        }
+
+        setHealth(healthResult.status === 'fulfilled' ? healthResult.value : null);
+        if (healthResult.status === 'rejected') {
+            console.error('Health check failed:', healthResult.reason);
+        }
     }, []);
 
     useEffect(() => { refresh(); }, [refresh]);
@@ -158,6 +167,13 @@ export default function Sidebar({ queryType, setQueryType, onClearChat }) {
                     )}
                 </div>
 
+                {docsError && (
+                    <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs bg-red-950/40 text-red-400">
+                        <AlertCircle size={12} className="shrink-0" />
+                        {docsError}
+                    </div>
+                )}
+
                 {/* Document list */}
                 {documents.length > 0 && (
                     <div className="space-y-1">
@@ -167,7 +183,7 @@ export default function Sidebar({ queryType, setQueryType, onClearChat }) {
                                 <span className="text-xs text-slate-300 truncate flex-1">{doc}</span>
                                 <button
                                     onClick={() => handleDelete(doc)}
-                                    className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-red-950/50 text-slate-500 hover:text-red-400 transition-all"
+                                    className="p-1 rounded hover:bg-red-950/50 text-slate-500 hover:text-red-400 transition-colors"
                                 >
                                     <Trash2 size={12} />
                                 </button>
